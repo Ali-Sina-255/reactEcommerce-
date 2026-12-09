@@ -4,26 +4,14 @@ import Snackbar from "@mui/material/Snackbar";
 import Alert from "@mui/material/Alert";
 import IconButton from "@mui/material/IconButton";
 import CloseIcon from "@mui/icons-material/Close";
-import type { SnackbarCloseReason } from "@mui/material/Snackbar";
 
-export default function SimpleSnackbar() {
-  const [open, setOpen] = React.useState(false);
+import type { ToastPropsInterface } from "./interfaces/ToastInterface";
 
-  const handleClick = () => {
-    setOpen(true);
-  };
-
-  const handleClose = (
-    event?: React.SyntheticEvent | Event,
-    reason?: SnackbarCloseReason,
-  ) => {
-    if (reason === "clickaway") {
-      return;
-    }
-
-    setOpen(false);
-  };
-
+export default function Toast({
+  open,
+  handleClick,
+  handleClose,
+}: ToastPropsInterface) {
   return (
     <div>
       <Button onClick={handleClick}>Open Snackbar</Button>
@@ -38,15 +26,11 @@ export default function SimpleSnackbar() {
         onClose={handleClose}
       >
         <Alert
-          onClose={() => setOpen(false)}
+          onClose={handleClose}
           severity="success"
           action={
             <>
-              <Button
-                color="inherit"
-                size="small"
-                onClick={() => setOpen(false)}
-              >
+              <Button color="inherit" size="small" onClick={handleClose}>
                 UNDO
               </Button>
 
@@ -54,7 +38,7 @@ export default function SimpleSnackbar() {
                 size="small"
                 aria-label="close"
                 color="inherit"
-                onClick={() => setOpen(false)}
+                onClick={handleClose}
               >
                 <CloseIcon fontSize="small" />
               </IconButton>

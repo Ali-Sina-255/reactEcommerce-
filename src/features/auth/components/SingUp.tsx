@@ -1,9 +1,7 @@
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
-import Checkbox from "@mui/material/Checkbox";
 import CssBaseline from "@mui/material/CssBaseline";
 
-import FormControlLabel from "@mui/material/FormControlLabel";
 import FormLabel from "@mui/material/FormLabel";
 import FormControl from "@mui/material/FormControl";
 
@@ -19,6 +17,8 @@ import { useForm, type SubmitHandler } from "react-hook-form";
 import { validateSchema } from "@/features/schema/AuthShema";
 import { yupResolver } from "@hookform/resolvers/yup";
 import type { IFielsInput } from "../interfaces/AuthInterfaces";
+import type { ToastPropsInterface } from "@/components/interfaces/ToastInterface";
+
 const Card = styled(MuiCard)(({ theme }) => ({
   display: "flex",
   flexDirection: "column",
@@ -61,7 +61,13 @@ const SignUpContainer = styled(Stack)(({ theme }) => ({
   },
 }));
 
-export default function SignUp(props: { disableCustomTheme?: boolean }) {
+interface SignUpProps extends ToastPropsInterface {
+  disableCustomTheme?: boolean;
+}
+
+export default function SignUp(props: SignUpProps) {
+  const { handleClick, disableCustomTheme } = props;
+
   const {
     register,
     handleSubmit,
@@ -72,6 +78,7 @@ export default function SignUp(props: { disableCustomTheme?: boolean }) {
 
   const onSubmit: SubmitHandler<IFielsInput> = (data) => {
     console.log("check data", data);
+    handleClick();
   };
 
   console.log("error", errors);
