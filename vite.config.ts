@@ -26,6 +26,10 @@ export default defineConfig({
         replacement: path.resolve(import.meta.dirname, "./src/features"),
       },
       {
+        find: "@interfaces",
+        replacement: path.resolve(import.meta.dirname, "./src/interfaces"),
+      },
+      {
         find: "@hooks",
         replacement: path.resolve(import.meta.dirname, "./src/hooks"),
       },

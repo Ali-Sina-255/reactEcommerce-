@@ -27,6 +27,7 @@
       "@assets/*": ["./src/assets*"],
       "@components/*": ["./src/components/*"],
       "@features/*": ["./src/features/*"],
+      "@interfaces/*": ["./src/interfaces/*"],
       "@hooks/*": ["./src/hooks/*"],
       "@redux/*": ["./src/redux/*"],
       "@routes/*": ["./src/routes/*"],

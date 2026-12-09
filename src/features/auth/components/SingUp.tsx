@@ -1,13 +1,12 @@
-import * as React from "react";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import Checkbox from "@mui/material/Checkbox";
 import CssBaseline from "@mui/material/CssBaseline";
-import Divider from "@mui/material/Divider";
+
 import FormControlLabel from "@mui/material/FormControlLabel";
 import FormLabel from "@mui/material/FormLabel";
 import FormControl from "@mui/material/FormControl";
-import Link from "@mui/material/Link";
+
 import TextField from "@mui/material/TextField";
 import Typography from "@mui/material/Typography";
 import Stack from "@mui/material/Stack";
@@ -17,7 +16,9 @@ import AppTheme from "@/features/shared-theme/AppTheme";
 import ColorModeSelect from "@/features/shared-theme/ColorModeSelect";
 import { useForm, type SubmitHandler } from "react-hook-form";
 
-import { GoogleIcon, FacebookIcon } from "./CustomIcons";
+import { validateSchema } from "@/features/schema/AuthShema";
+import { yupResolver } from "@hookform/resolvers/yup";
+import type { IFielsInput } from "../interfaces/AuthInterfaces";
 const Card = styled(MuiCard)(({ theme }) => ({
   display: "flex",
   flexDirection: "column",
@@ -60,20 +61,16 @@ const SignUpContainer = styled(Stack)(({ theme }) => ({
   },
 }));
 
-interface fieldType {
-  name: string;
-  email: string;
-  password: string;
-}
-
 export default function SignUp(props: { disableCustomTheme?: boolean }) {
   const {
     register,
     handleSubmit,
     formState: { errors },
-  } = useForm<fieldType>();
+  } = useForm<IFielsInput>({
+    resolver: yupResolver(validateSchema),
+  });
 
-  const onSubmit: SubmitHandler<fieldType> = (data) => {
+  const onSubmit: SubmitHandler<IFielsInput> = (data) => {
     console.log("check data", data);
   };
 
@@ -110,7 +107,7 @@ export default function SignUp(props: { disableCustomTheme?: boolean }) {
                 error={Boolean(errors.name)}
                 helperText={errors.name?.message}
                 color={errors.name ? "error" : "primary"}
-                {...register("name", { required: "Name is required" })}
+                {...register("name")}
               />
             </FormControl>
             <FormControl>
@@ -124,7 +121,7 @@ export default function SignUp(props: { disableCustomTheme?: boolean }) {
                 error={Boolean(errors.email)}
                 helperText={errors.email?.message}
                 color={errors.email ? "error" : "primary"}
-                {...register("email", { required: "Email is required" })}
+                {...register("email")}
               />
             </FormControl>
             <FormControl>
@@ -138,14 +135,11 @@ export default function SignUp(props: { disableCustomTheme?: boolean }) {
                 variant="outlined"
                 error={Boolean(errors.password)}
                 helperText={errors.password?.message}
-                {...register("password", { required: "password is required" })}
+                {...register("password")}
                 color={errors.password ? "error" : "primary"}
               />
             </FormControl>
-            <FormControlLabel
-              control={<Checkbox value="allowExtraEmails" color="primary" />}
-              label="I want to receive updates via email."
-            />
+
             <Button type="submit" fullWidth variant="contained">
               Sign up
             </Button>
