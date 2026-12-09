@@ -8,32 +8,38 @@ export default defineConfig({
   plugins: [react(), tailwindcss()],
   resolve: {
     alias: [
-      { find: "@", replacement: path.resolve(__dirname, "./src") },
-      { find: "@api", replacement: path.resolve(__dirname, "./src/api") },
-      { find: "@assets", replacement: path.resolve(__dirname, "./src/assets") },
+      { find: "@", replacement: path.resolve(import.meta.dirname, "./src") },
+      {
+        find: "@api",
+        replacement: path.resolve(import.meta.dirname, "./src/api"),
+      },
+      {
+        find: "@assets",
+        replacement: path.resolve(import.meta.dirname, "./src/assets"),
+      },
       {
         find: "@components",
-        replacement: path.resolve(__dirname, "./src/components"),
+        replacement: path.resolve(import.meta.dirname, "./src/components"),
       },
       {
         find: "@features",
-        replacement: path.resolve(__dirname, "./src/features"),
+        replacement: path.resolve(import.meta.dirname, "./src/features"),
       },
       {
         find: "@hooks",
-        replacement: path.resolve(__dirname, "./src/hooks"),
+        replacement: path.resolve(import.meta.dirname, "./src/hooks"),
       },
       {
         find: "@redux",
-        replacement: path.resolve(__dirname, "./src/redux"),
+        replacement: path.resolve(import.meta.dirname, "./src/redux"),
       },
       {
         find: "@routes",
-        replacement: path.resolve(__dirname, "./src/routes"),
+        replacement: path.resolve(import.meta.dirname, "./src/routes"),
       },
       {
         find: "@utilities",
-        replacement: path.resolve(__dirname, "./src/utilities"),
+        replacement: path.resolve(import.meta.dirname, "./src/utilities"),
       },
     ],
   },
