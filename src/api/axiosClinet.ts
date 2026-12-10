@@ -1,7 +1,7 @@
-import axios from "axios";
+import axios from 'axios';
 
 const axiosClinet = axios.create({
-  baseURL: "",
+  baseURL: '',
   withCredentials: true,
 });
 
