@@ -17,7 +17,9 @@ import { useForm, type SubmitHandler } from "react-hook-form";
 import { validateSchema } from "@/features/schema/AuthShema";
 import { yupResolver } from "@hookform/resolvers/yup";
 import type { IFielsInput } from "../interfaces/AuthInterfaces";
-import type { ToastPropsInterface } from "@/components/interfaces/ToastInterface";
+import { useAppDispatch } from "@/redux/Hook";
+import { toast } from "@/redux/toast/ToastAction";
+
 
 const Card = styled(MuiCard)(({ theme }) => ({
   display: "flex",
@@ -61,13 +63,8 @@ const SignUpContainer = styled(Stack)(({ theme }) => ({
   },
 }));
 
-interface SignUpProps extends ToastPropsInterface {
-  disableCustomTheme?: boolean;
-}
-
-export default function SignUp(props: SignUpProps) {
-  const { handleClick, disableCustomTheme } = props;
-
+export default function SignUp(props: { disableCustomTheme?: boolean }) {
+  const dispatch = useAppDispatch();
   const {
     register,
     handleSubmit,
@@ -78,10 +75,11 @@ export default function SignUp(props: SignUpProps) {
 
   const onSubmit: SubmitHandler<IFielsInput> = (data) => {
     console.log("check data", data);
-    handleClick();
   };
 
   console.log("error", errors);
+
+  dispatch(toast.success("login was successfull"));
 
   return (
     <AppTheme {...props}>

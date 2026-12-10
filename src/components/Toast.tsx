@@ -1,21 +1,23 @@
-import * as React from "react";
 import Button from "@mui/material/Button";
 import Snackbar from "@mui/material/Snackbar";
 import Alert from "@mui/material/Alert";
 import IconButton from "@mui/material/IconButton";
 import CloseIcon from "@mui/icons-material/Close";
 
-import type { ToastPropsInterface } from "./interfaces/ToastInterface";
+import { hideToast } from "@/redux/toast/ToastSlices";
+import { useAppDispatch, useAppSelector } from "@/redux/Hook";
 
-export default function Toast({
-  open,
-  handleClick,
-  handleClose,
-}: ToastPropsInterface) {
+export default function Toast() {
+  const { open, message, severity } = useAppSelector((state) => state.toast);
+
+  const dispatch = useAppDispatch();
+
+  const handleClose = () => {
+    dispatch(hideToast());
+  };
+
   return (
     <div>
-      <Button onClick={handleClick}>Open Snackbar</Button>
-
       <Snackbar
         anchorOrigin={{
           vertical: "top",
@@ -27,7 +29,7 @@ export default function Toast({
       >
         <Alert
           onClose={handleClose}
-          severity="success"
+          severity={severity}
           action={
             <>
               <Button color="inherit" size="small" onClick={handleClose}>
@@ -45,7 +47,7 @@ export default function Toast({
             </>
           }
         >
-          This is a success Alert.
+          {message}
         </Alert>
       </Snackbar>
     </div>

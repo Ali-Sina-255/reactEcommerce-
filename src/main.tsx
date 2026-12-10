@@ -8,7 +8,9 @@ import ProductList from "@features/Product/components/ProductList.tsx";
 import SingUpPages from "@/features/auth/pages/SingUpPage.tsx";
 import SingInPages from "@/features/auth/pages/SingInPage.tsx";
 import ForgotPasswordPage from "@features/auth/pages/ForgotPasswordPage.tsx";
-
+import { Provider } from "react-redux";
+import { Store } from "@redux/Store.ts";
+import Toast from "./components/Toast.tsx";
 const router = createBrowserRouter([
   {
     path: "/",
@@ -31,6 +33,9 @@ const router = createBrowserRouter([
 ]);
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
-    <RouterProvider router={router} />
+    <Provider store={Store}>
+      <RouterProvider router={router} />
+      <Toast />
+    </Provider>
   </StrictMode>,
 );
