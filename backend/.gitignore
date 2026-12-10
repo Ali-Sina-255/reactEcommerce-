@@ -71,3 +71,9 @@ dmypy.json
 *.swo
 .DS_Store
 Thumbs.db
+
+# SQLite database files
+app.db
+app.db-shm
+app.db-wal
+app.db-journal
