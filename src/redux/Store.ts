@@ -1,8 +1,10 @@
-import { configureStore } from "@reduxjs/toolkit";
-import ToastSlice from "./toast/ToastSlices";
+import { configureStore } from '@reduxjs/toolkit';
+import ToastSlice from './toast/ToastSlices';
+import userSlice from './user/UserSlice';
 export const Store = configureStore({
   reducer: {
     toast: ToastSlice,
+    user: userSlice,
   },
 });
 

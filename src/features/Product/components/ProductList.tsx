@@ -1,7 +1,13 @@
-import React from "react";
+import { useAppSelector } from '@/redux/Hook';
 
 const ProductList = () => {
-  return <div>ProductList</div>;
+  const { user } = useAppSelector((state) => state.user);
+  return (
+    <div>
+      ProductList
+      <p>Hello,{user.name}</p>
+    </div>
+  );
 };
 
 export default ProductList;

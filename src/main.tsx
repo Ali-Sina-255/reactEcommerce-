@@ -8,9 +8,15 @@ import ProductList from '@features/Product/components/ProductList.tsx';
 import SingUpPages from '@/features/auth/pages/SingUpPage.tsx';
 import SingInPages from '@/features/auth/pages/SingInPage.tsx';
 import ForgotPasswordPage from '@features/auth/pages/ForgotPasswordPage.tsx';
-import { Provider } from 'react-redux';
-import { Store } from '@redux/Store.ts';
 import Toast from './components/Toast.tsx';
+
+// React Query
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { ReactQueryDevtools } from '@tanstack/react-query-devtools';
+// Redux
+import { Store } from '@redux/Store.ts';
+import { Provider } from 'react-redux';
+
 const router = createBrowserRouter([
   {
     path: '/',
@@ -31,11 +37,17 @@ const router = createBrowserRouter([
     element: <ForgotPasswordPage />,
   },
 ]);
+
+const queryClient = new QueryClient();
+
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <Provider store={Store}>
-      <RouterProvider router={router} />
-      <Toast />
+      <QueryClientProvider client={queryClient}>
+        <RouterProvider router={router} />
+        <Toast />
+        <ReactQueryDevtools initialIsOpen={false} />
+      </QueryClientProvider>
     </Provider>
   </StrictMode>,
 );
