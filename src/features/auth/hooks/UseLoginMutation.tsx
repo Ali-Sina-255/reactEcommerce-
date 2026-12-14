@@ -1,26 +1,43 @@
 import authApi from '@/api/AuthApi';
+
 import { useAppDispatch } from '@/redux/Hook';
 import { setUser } from '@/redux/user/UserSlice';
-import { useMutation } from '@tanstack/react-query';
+
+import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useNavigate } from 'react-router-dom';
 
 const useLoginMutation = () => {
   const dispatch = useAppDispatch();
   const navigate = useNavigate();
-  const mutation = useMutation({
+  const queryClient = useQueryClient();
+
+  return useMutation({
     mutationFn: authApi.login,
+
     onSuccess: async (data) => {
-      console.log(data);
+      // Save authentication tokens
+      localStorage.setItem('access_token', data.access_token);
+      localStorage.setItem('refresh_token', data.refresh_token);
+
+      // Get authenticated user
       const myInfo = await authApi.getMe();
-      dispatch(setUser({ name: myInfo.name, email: myInfo.email, password: myInfo.password }));
 
-      navigate('/products');
-    },
+      // Update Redux
+      dispatch(
+        setUser({
+          name: myInfo.name,
+          email: myInfo.email,
+          password: '',
+        }),
+      );
 
-    onError(error) {
-      console.log(error);
+      // Update React Query cache
+      queryClient.setQueryData(['me'], myInfo);
+
+      // Redirect
+      navigate('/products', { replace: true });
     },
   });
-  return mutation;
 };
+
 export default useLoginMutation;

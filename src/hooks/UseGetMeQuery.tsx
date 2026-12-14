@@ -5,6 +5,7 @@ const UseGetMeQuery = () => {
   return useQuery({
     queryKey: ['me'],
     queryFn: authApi.getMe,
+    retry: false,
   });
 };
 

@@ -2,7 +2,7 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import './index.css';
 import App from './App.tsx';
-import UserRoutes from './routes/user.Routes.tsx';
+import UserRoutes from './routes/userRoutes.tsx';
 import { createBrowserRouter, RouterProvider } from 'react-router-dom';
 import ProductList from '@features/Product/components/ProductList.tsx';
 import SingUpPages from '@/features/auth/pages/SingUpPage.tsx';
@@ -29,7 +29,7 @@ const router = createBrowserRouter([
   },
 
   {
-    path: '/sing-in',
+    path: 'sign-in',
     element: <SingInPages />,
   },
   {

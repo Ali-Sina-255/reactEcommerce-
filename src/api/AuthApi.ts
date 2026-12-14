@@ -28,8 +28,9 @@ const authApi = {
   },
 
   login: async (data: loginPayloadInterface): Promise<AuthResponse> => {
-    const url = '/auth/login';
-    return axiosClient.post(url, data);
+    const response = await axiosClient.post<AuthResponse>('/auth/login', data);
+
+    return response.data;
   },
 
   refresh: async (refreshToken: string): Promise<AuthResponse> => {

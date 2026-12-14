@@ -25,9 +25,17 @@ export const userSlice = createSlice({
       state.user.password = action.payload.password;
       state.isAuthenticated = true;
     },
+    clearUser: (state) => {
+      state.user = {
+        name: '',
+        email: '',
+        password: '',
+      };
+      state.isAuthenticated = false;
+    },
   },
 });
 
-export const { setUser } = userSlice.actions;
+export const { setUser, clearUser } = userSlice.actions;
 
 export default userSlice.reducer;
