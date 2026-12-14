@@ -17,12 +17,9 @@ import { useForm, type SubmitHandler } from 'react-hook-form';
 import { validateSchema } from '@/features/schema/AuthShema';
 import { yupResolver } from '@hookform/resolvers/yup';
 import type { IFielsInput } from '../interfaces/AuthInterfaces';
-import { useAppDispatch } from '@/redux/Hook';
-import { toast } from '@/redux/toast/ToastAction';
-import authApi from '@/api/AuthApi';
-import { useMutation } from '@tanstack/react-query';
-import { setUser } from '@/redux/user/UserSlice';
-import { useNavigate } from 'react-router-dom';
+
+import UserMutationRegister from '@/features/auth/hooks/UserMutationRegister';
+
 const Card = styled(MuiCard)(({ theme }) => ({
   display: 'flex',
   flexDirection: 'column',
@@ -64,47 +61,7 @@ const SignUpContainer = styled(Stack)(({ theme }) => ({
 }));
 
 export default function SignUp(props: { disableCustomTheme?: boolean }) {
-  const dispatch = useAppDispatch();
-  const navigate = useNavigate();
-  const mutation = useMutation({
-    mutationFn: (data: authPayloadInterface) => {
-      return authApi.register(data);
-    },
-
-    onSuccess: async (data) => {
-      // Save authentication tokens first
-      localStorage.setItem('access_token', data.access_token);
-      localStorage.setItem('refresh_token', data.refresh_token);
-
-      try {
-        // Now the Axios interceptor can attach the access token
-        const response = await authApi.getMe();
-
-        dispatch(
-          setUser({
-            name: response.name,
-            email: response.email,
-            password: response.password,
-          }),
-        );
-
-        dispatch(toast.success('Registration was successful'));
-
-        navigate('/products');
-
-        console.log('Current user:', response);
-        console.log('Authentication:', data);
-      } catch (error) {
-        console.error('Failed to fetch current user:', error);
-      }
-    },
-
-    onError: (error) => {
-      console.error(error);
-      dispatch(toast.error('Registration was not successful'));
-    },
-  });
-
+  const mutation = UserMutationRegister();
   const {
     register,
     handleSubmit,
