@@ -5,6 +5,10 @@ export interface AuthPayload {
   password: string;
 }
 
+interface loginPayloadInterface {
+  email: string;
+  password: string;
+}
 export interface AuthResponse {
   access_token: string;
   refresh_token: string;
@@ -23,19 +27,9 @@ const authApi = {
     return response.data;
   },
 
-  login: async (email: string, password: string): Promise<AuthResponse> => {
-    const formData = new URLSearchParams();
-
-    formData.append('username', email);
-    formData.append('password', password);
-
-    const response = await axiosClient.post<AuthResponse>('/auth/login', formData, {
-      headers: {
-        'Content-Type': 'application/x-www-form-urlencoded',
-      },
-    });
-
-    return response.data;
+  login: async (data: loginPayloadInterface): Promise<AuthResponse> => {
+    const url = '/auth/login';
+    return axiosClient.post(url, data);
   },
 
   refresh: async (refreshToken: string): Promise<AuthResponse> => {

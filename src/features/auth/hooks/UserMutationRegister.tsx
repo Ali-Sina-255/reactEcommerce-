@@ -22,7 +22,6 @@ const UserMutationRegister = () => {
       try {
         // Now the Axios interceptor can attach the access token
         const response = await authApi.getMe();
-
         dispatch(
           setUser({
             name: response.name,
@@ -34,9 +33,6 @@ const UserMutationRegister = () => {
         dispatch(toast.success('Registration was successful'));
 
         navigate('/products');
-
-        console.log('Current user:', response);
-        console.log('Authentication:', data);
       } catch (error) {
         console.error('Failed to fetch current user:', error);
       }
@@ -44,7 +40,7 @@ const UserMutationRegister = () => {
 
     onError: (error) => {
       console.error(error);
-      dispatch(toast.error('Registration was not successful'));
+      dispatch(toast.error(error.message));
     },
   });
   return mutation;

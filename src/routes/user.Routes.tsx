@@ -4,7 +4,7 @@ import { Header } from '@/components/Header';
 import UseGetMeQuery from '@/hooks/UseGetMeQuery';
 
 const UserRoutes = () => {
-  const { isloading, erorr, data } = UseGetMeQuery();
+  const { isLoading, error, data } = UseGetMeQuery();
   useEffect(() => {}, []);
 
   if (isLoading) return <p>is loading...</p>;

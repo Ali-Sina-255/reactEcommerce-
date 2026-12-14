@@ -1,8 +1,8 @@
-import axiosClinet from "./axiosClinet";
+import axiosClinet from './axiosClinet';
 
 const productApi = {
   getAll() {
-    const url = "product";
+    const url = 'product';
     return axiosClinet.get(url);
   },
 };

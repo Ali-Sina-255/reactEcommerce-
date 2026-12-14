@@ -8,6 +8,7 @@ from apps.config.security import (
 from apps.db import User, get_db
 from apps.schema.auth_schemas import (
     AuthResponse,
+    LoginRequest,
     RefreshTokenRequest,
     RegisterRequest,
     UserResponse,
@@ -96,14 +97,14 @@ def register(
 
 @router.post("/login", response_model=AuthResponse)
 def login(
-    form_data: Annotated[OAuth2PasswordRequestForm, Depends()],
+    payload: LoginRequest,
     auth_service: Annotated[AuthService, Depends(get_auth_service)],
 ) -> AuthResponse:
 
     try:
         return auth_service.authenticate_user(
-            email=form_data.username,
-            password=form_data.password,
+            email=payload.email,
+            password=payload.password,
         )
 
     except InvalidCredentialsError as exc:
