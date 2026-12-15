@@ -1,14 +1,15 @@
+from apps.auth.models import User
 from apps.config.security import (
     create_access_token,
     create_refresh_token,
     hash_password,
     verify_password,
 )
-from apps.db import User
 from apps.schema.auth_schemas import (
     AuthResponse,
     RegisterRequest,
     UserResponse,
+    UserRole,
 )
 from sqlalchemy import select
 from sqlalchemy.orm import Session
@@ -40,6 +41,7 @@ class AuthService:
                 id=user.id,
                 name=user.name,
                 email=user.email,
+                role=user.role,
             ),
         )
 
@@ -53,6 +55,7 @@ class AuthService:
             name=payload.name.strip(),
             email=normalized_email,
             hashed_password=hash_password(payload.password),
+            role=UserRole.USER,
         )
 
         self.db.add(user)

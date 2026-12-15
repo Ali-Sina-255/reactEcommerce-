@@ -10,23 +10,24 @@ const UserMutationRegister = () => {
   const navigate = useNavigate();
 
   const mutation = useMutation({
-    mutationFn: (data: authPayloadInterface) => {
-      return authApi.register(data);
-    },
+    mutationFn: (data: authPayloadInterface) => authApi.register(data),
 
     onSuccess: async (data) => {
-      // Save authentication tokens first
-      localStorage.setItem('access_token', data.access_token);
-      localStorage.setItem('refresh_token', data.refresh_token);
-
       try {
-        // Now the Axios interceptor can attach the access token
+        // Save authentication tokens
+        localStorage.setItem('access_token', data.access_token);
+        localStorage.setItem('refresh_token', data.refresh_token);
+
+        // Fetch authenticated user
         const response = await authApi.getMe();
+
+        // Update Redux state
         dispatch(
           setUser({
             name: response.name,
             email: response.email,
-            password: response.password,
+            password: '',
+            role: response.role,
           }),
         );
 
@@ -34,7 +35,13 @@ const UserMutationRegister = () => {
 
         navigate('/products');
       } catch (error) {
-        console.error('Failed to fetch current user:', error);
+        console.error('Registration authentication failed:', error);
+
+        // Remove tokens if authentication setup fails
+        localStorage.removeItem('access_token');
+        localStorage.removeItem('refresh_token');
+
+        dispatch(toast.error('Failed to authenticate after registration'));
       }
     },
 
@@ -43,6 +50,7 @@ const UserMutationRegister = () => {
       dispatch(toast.error(error.message));
     },
   });
+
   return mutation;
 };
 

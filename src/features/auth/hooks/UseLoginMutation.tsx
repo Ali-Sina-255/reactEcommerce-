@@ -13,7 +13,6 @@ const useLoginMutation = () => {
 
   return useMutation({
     mutationFn: authApi.login,
-
     onSuccess: async (data) => {
       // Save authentication tokens
       localStorage.setItem('access_token', data.access_token);
@@ -21,7 +20,6 @@ const useLoginMutation = () => {
 
       // Get authenticated user
       const myInfo = await authApi.getMe();
-
       // Update Redux
       dispatch(
         setUser({
@@ -31,11 +29,9 @@ const useLoginMutation = () => {
         }),
       );
 
-      // Update React Query cache
       queryClient.setQueryData(['me'], myInfo);
-
-      // Redirect
-      navigate('/products', { replace: true });
+      if (myInfo.role === 'ADMIN') navigate('/admin');
+      if (myInfo.role === 'USER') navigate('');
     },
   });
 };

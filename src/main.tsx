@@ -16,6 +16,8 @@ import { ReactQueryDevtools } from '@tanstack/react-query-devtools';
 // Redux
 import { Store } from '@redux/Store.ts';
 import { Provider } from 'react-redux';
+import AdminRoute from '@/routes/adminRoute.tsx';
+import Dashboard from '@/components/dashboard.tsx';
 
 const router = createBrowserRouter([
   {
@@ -33,8 +35,9 @@ const router = createBrowserRouter([
     element: <SingInPages />,
   },
   {
-    path: '/forgot-password',
-    element: <ForgotPasswordPage />,
+    path: '/admin',
+    element: <AdminRoute />,
+    children: [{ index: true, element: <Dashboard /> }],
   },
 ]);
 
@@ -44,8 +47,8 @@ createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <Provider store={Store}>
       <QueryClientProvider client={queryClient}>
-        <RouterProvider router={router} />
         <Toast />
+        <RouterProvider router={router} />
         <ReactQueryDevtools initialIsOpen={false} />
       </QueryClientProvider>
     </Provider>

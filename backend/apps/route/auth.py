@@ -1,11 +1,12 @@
 from typing import Annotated
 
 import jwt
+from apps.auth.models import User
 from apps.config.security import (
     decode_access_token,
     decode_refresh_token,
 )
-from apps.db import User, get_db
+from apps.db import get_db
 from apps.schema.auth_schemas import (
     AuthResponse,
     LoginRequest,
@@ -159,9 +160,9 @@ def refresh_token(
 def get_me(
     current_user: Annotated[User, Depends(get_current_user)],
 ) -> UserResponse:
-
     return UserResponse(
         id=current_user.id,
         name=current_user.name,
         email=current_user.email,
+        role=current_user.role,
     )

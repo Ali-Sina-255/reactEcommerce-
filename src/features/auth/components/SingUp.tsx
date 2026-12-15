@@ -71,6 +71,7 @@ export default function SignUp(props: { disableCustomTheme?: boolean }) {
   });
 
   const onSubmit: SubmitHandler<IFielsInput> = (data) => {
+    console.log(data);
     mutation.mutate(data);
   };
 

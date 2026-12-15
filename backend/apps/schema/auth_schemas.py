@@ -1,4 +1,11 @@
+from enum import Enum
+
 from pydantic import BaseModel, EmailStr, Field
+
+
+class UserRole(str, Enum):
+    USER = "USER"
+    ADMIN = "ADMIN"
 
 
 class RegisterRequest(BaseModel):
@@ -11,6 +18,7 @@ class UserResponse(BaseModel):
     id: int
     name: str
     email: EmailStr
+    role: UserRole
 
 
 class LoginRequest(BaseModel):

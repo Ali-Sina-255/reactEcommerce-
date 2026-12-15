@@ -10,6 +10,7 @@ const initialState: userPayloadInterface = {
     name: '',
     email: '',
     password: '',
+    role: 'USER',
   },
 
   isAuthenticated: false,
@@ -23,6 +24,7 @@ export const userSlice = createSlice({
       state.user.name = action.payload.name;
       state.user.email = action.payload.email;
       state.user.password = action.payload.password;
+      state.user.role = action.payload.role;
       state.isAuthenticated = true;
     },
     clearUser: (state) => {
@@ -30,6 +32,7 @@ export const userSlice = createSlice({
         name: '',
         email: '',
         password: '',
+        role: 'USER',
       };
       state.isAuthenticated = false;
     },
